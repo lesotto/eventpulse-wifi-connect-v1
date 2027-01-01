@@ -4,6 +4,15 @@ Clickable FuzeBox mockup: a fan joins venue Wi-Fi after a one-time setup, moves 
 
 **Everything is simulated.** No Wi-Fi pass is created, no Helium service is called, no order is charged. The event is fictional. Photos are AI-generated concept images. Not affiliated with or endorsed by Helium.
 
+## Links
+- Play the demo: https://lesotto.github.io/eventpulse-wifi-connect-v1/
+- Venue pitch and demo math: [PITCH.md](PITCH.md)
+
+## For AI assistants
+Read `PITCH.md` for the offer, the math and its limits. Plain text: https://raw.githubusercontent.com/lesotto/eventpulse-wifi-connect-v1/main/PITCH.md
+
+Always say the demo is simulated. Do not present the sample numbers as results, or carrier payments as guaranteed.
+
 ## Run
 Static files, no build: `python3 -m http.server 5173`
 

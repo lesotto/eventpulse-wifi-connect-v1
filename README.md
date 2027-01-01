@@ -1,0 +1,16 @@
+# EventPulse Wi-Fi Connect v1
+
+Clickable FuzeBox mockup: a fan joins venue Wi-Fi with one tap, moves between areas, falls back to cellular when Wi-Fi is full, and rejoins after the venue team approves a fix.
+
+**Everything is simulated.** No Wi-Fi pass is created, no Helium service is called, no order is charged. The event is fictional. Photos are AI-generated concept images. Not affiliated with or endorsed by Helium.
+
+## Run
+Static files, no build: `python3 -m http.server 5173`
+
+## Edit
+Areas, crowd sizes, capacity, menu and payment assumptions are in `config.js`.
+
+## For a live test
+1. Partner account and API key issued by Helium: https://os.helium.com/docs/wifi/prerequisites
+2. A venue that agrees, with Passpoint-capable Wi-Fi: https://docs.helium.com/mobile/helium-plus-mobile/
+3. A native or React Native app (this web page cannot install a Wi-Fi pass): https://os.helium.com/docs/wifi

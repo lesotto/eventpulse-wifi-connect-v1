@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EventPulse Wi-Fi Connect | Simulated demo</title>
+<meta name="description" content="Clickable EventPulse mockup: a fan joins venue Wi-Fi automatically. All connections are simulated.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1917'/%3E%3Cpath d='M5 17h5l3-7 4 13 3-9 2 3h5' fill='none' stroke='%23ff6a1f' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Work+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<a class="skip" href="#panel">Skip to demo</a>
+<header class="top">
+  <div class="brand"><h1>EventPulse Wi-Fi Connect</h1><span class="sim">Simulated demo</span></div>
+  <button class="btn ghost" id="reset"><i data-lucide="rotate-ccw"></i>Start over</button>
+</header>
+
+<section class="guide" aria-label="Guided demo">
+  <div aria-live="polite"><p class="step" id="gStep"></p><p class="cap" id="gCap"></p></div>
+  <button class="btn" id="gNext"></button>
+</section>
+
+<nav class="tabs" role="tablist" aria-label="Views">
+  <button role="tab" data-tab="phone" class="only-m">Fan phone</button>
+  <button role="tab" data-tab="map">Venue map</button>
+  <button role="tab" data-tab="team">Venue team</button>
+  <button role="tab" data-tab="real">What is real</button>
+</nav>
+
+<main class="stage" id="panel">
+  <section class="phone-col" data-pane="phone" aria-label="Fan phone">
+    <div class="phone"><div class="status" id="status"></div><div class="screen" id="screen"></div><nav class="pnav" id="pnav" aria-label="Phone sections"></nav><div id="sheet"></div></div>
+  </section>
+
+  <div class="side">
+    <section data-pane="map" aria-labelledby="mapH">
+      <div class="sec-h"><h2 id="mapH">Tap an area to walk the fan there</h2><p class="muted">Sample layout, not a real site plan</p></div>
+      <div class="plan" id="plan"></div>
+      <div class="try"><span class="muted">Try a problem</span><button class="btn ghost" id="surge"></button><button class="btn ghost" id="outage"></button></div>
+      <div class="sec-h log-h"><h2>What just happened</h2><label class="check"><input type="checkbox" id="dev">Show the real developer calls (none are sent)</label></div>
+      <ol class="log" id="log" aria-live="polite"></ol>
+    </section>
+
+    <section data-pane="team" aria-labelledby="teamH">
+      <div class="sec-h"><h2 id="teamH">Right now across the venue</h2><p class="muted">Simulated crowd of <span id="tCrowd"></span></p></div>
+      <dl class="nums"><div><dt>Fans on venue Wi-Fi</dt><dd id="nOn"></dd></div><div><dt>Kept on cellular</dt><dd id="nHeld"></dd></div><div><dt>Areas with a problem</dt><dd id="nBad"></dd></div></dl>
+      <div id="agent"></div>
+      <h2 class="gap">Your rules</h2>
+      <div class="rules">
+        <label for="rThr">Stop adding fans when Wi-Fi is this full <output id="oThr"></output></label><input type="range" id="rThr" min="30" max="100" step="5">
+        <label for="rAd">Fans who turned on automatic Wi-Fi <output id="oAd"></output></label><input type="range" id="rAd" min="5" max="90" step="5">
+      </div>
+      <h2 class="gap">Area by area</h2>
+      <div class="tw"><table><thead><tr><th>Area</th><th class="n">People</th><th class="n">On Wi-Fi</th><th class="n">Held</th><th class="n">Full</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <h2 class="gap">What carriers might pay the venue</h2>
+      <p class="muted wide">This is a separate option. Carriers would pay when their own customers use the venue’s Wi-Fi. It is small, so the fan experience is what you would sell.</p>
+      <div class="calc">
+        <label>Visitors<input type="number" id="cV" min="0" max="1000000" step="1000"></label>
+        <label>Share carried on Wi-Fi, %<input type="number" id="cS" min="0" max="100"></label>
+        <label>GB per person<input type="number" id="cG" min="0" max="50" step="0.5"></label>
+        <label>Dollars per GB<input type="number" id="cR" min="0" max="5" step="0.01"></label>
+      </div>
+      <p class="result" aria-live="polite"><b id="cOut"></b> <span class="muted" id="cMath"></span></p>
+      <p class="muted wide">Visitors, share and GB are sample assumptions. $0.08 is Helium’s target minimum per GB, <a href="https://heliumgeek.com/event-notes/2026-09-02-helium-community-call/" target="_blank" rel="noopener">reported by HeliumGeek</a>. Payment is not guaranteed.</p>
+    </section>
+
+    <section data-pane="real" aria-labelledby="realH">
+      <div class="sec-h"><h2 id="realH">What is simulated, and what a live test needs</h2></div>
+      <div class="tw"><table class="real"><thead><tr><th>In this demo</th><th>For a live test</th></tr></thead><tbody>
+        <tr><td><b>The fan’s Wi-Fi pass.</b> No pass is created and your device is not touched.</td><td>A partner account and key <a href="https://os.helium.com/docs/wifi/prerequisites" target="_blank" rel="noopener">issued by Helium</a>, plus an iPhone on iOS 15 or newer, or Android 8 or newer.</td></tr>
+        <tr><td><b>The venue’s Wi-Fi.</b> Areas, crowd sizes and capacity are made up.</td><td>A venue that agrees to take part, with Wi-Fi equipment that <a href="https://docs.helium.com/mobile/helium-plus-mobile/" target="_blank" rel="noopener">supports Passpoint</a>, the standard for automatic sign-in.</td></tr>
+        <tr><td><b>The “too full” rule.</b> A simple limit you set with a slider.</td><td>Helium sells <a href="https://www.helium.com/os" target="_blank" rel="noopener">its own connection-quality product</a>. Its rules and price need to be confirmed.</td></tr>
+        <tr><td><b>The AI network agent.</b> Scripted suggestions. A person approves each one.</td><td>A live data feed from the venue’s Wi-Fi system and agreed limits on what the agent may do.</td></tr>
+        <tr><td><b>Food orders and the pit camera.</b> Samples. Nothing is charged or streamed.</td><td>The venue’s ordering system and a camera feed.</td></tr>
+        <tr><td><b>Turning Wi-Fi off.</b> Resets the demo phone.</td><td>The pass must also be <a href="https://os.helium.com/docs/wifi" target="_blank" rel="noopener">cancelled on the server</a>, not only removed from the phone.</td></tr>
+      </tbody></table></div>
+      <p class="muted wide">A FuzeBox concept. Not affiliated with or endorsed by Helium. The event is fictional and the photos are AI-generated concept images.</p>
+    </section>
+  </div>
+</main>
+<script src="./vendor/lucide.min.js"></script>
+<script src="./config.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

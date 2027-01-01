@@ -1,6 +1,6 @@
 # EventPulse Wi-Fi Connect v1
 
-Clickable FuzeBox mockup: a fan joins venue Wi-Fi with one tap, moves between areas, falls back to cellular when Wi-Fi is full, and rejoins after the venue team approves a fix.
+Clickable FuzeBox mockup: a fan joins venue Wi-Fi after a one-time setup, moves between areas, falls back to cellular when Wi-Fi is full, and rejoins after the venue team approves a fix.
 
 **Everything is simulated.** No Wi-Fi pass is created, no Helium service is called, no order is charged. The event is fictional. Photos are AI-generated concept images. Not affiliated with or endorsed by Helium.
 

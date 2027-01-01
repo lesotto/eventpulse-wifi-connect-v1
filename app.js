@@ -67,7 +67,7 @@ const need = (k, on) => { if (on ? S[k] !== 'open' : S[k]) { act[k](); if (on &&
 const G = [
   ['A fan walks in on slow, crowded cellular. They open EventPulse.', 'Turn on Wi-Fi', () => { if (!S.pass && !S.joining) act.ask(); S.view = 'phone'; S.tab = 'home'; }],
   ['EventPulse asks once. The phone shows its own permission box.', 'Tap Allow', () => { if (!S.pass) act.allow(); S.view = 'phone'; }],
-  ['That was the only tap. From now on the phone joins on its own.', 'Walk to Food Row', () => { ensurePass(); act.walk('food'); S.view = 'map'; }],
+  ['That was the only setup. From now on the phone joins on its own.', 'Walk to Food Row', () => { ensurePass(); act.walk('food'); S.view = 'map'; }],
   ['The fan moved areas and stayed connected. Now they order food.', 'Order brisket', () => { ensurePass(); S.tab = 'order'; S.order = null; act.order(0); S.view = 'phone'; }],
   ['The order goes through fast. Next, the headliner starts and 2,400 people crowd in.', 'Start the concert', () => { ensurePass(); need('surge', true); act.walk('concert'); S.tab = 'home'; S.view = 'map'; }],
   ['Concert Wi-Fi is full, so the phone keeps its cellular signal. The venue team gets a suggestion.', 'See the suggestion', () => { need('surge', true); S.view = 'team'; }],
@@ -81,7 +81,7 @@ function phone() {
   $('status').innerHTML = `<span>7:42</span><span>${wifi ? ic('wifi') + 'Wi-Fi' : ic('signal') + '5G, busy'}</span>`;
   let net;
   if (S.joining) net = `<div class="net"><h3>Connecting you</h3><ul class="steps" style="padding:0;margin:0">${['Making a pass for this phone', 'Adding it to your Wi-Fi settings', 'Finding venue Wi-Fi'].map((t, i) => `<li class="${i + 1 < S.joining ? 'done' : i + 1 === S.joining ? 'now' : ''}">${ic(i + 1 < S.joining ? 'check' : i + 1 === S.joining ? 'loader-circle' : 'circle')}${t}</li>`).join('')}</ul></div>`;
-  else if (!S.pass) net = `<div class="net wait"><h3>${ic('signal')}Cellular is crowded here</h3><p>Join venue Wi-Fi automatically, here and in every area. One tap, no password.</p><button class="btn" data-a="ask">Turn on automatic Wi-Fi</button></div>`;
+  else if (!S.pass) net = `<div class="net wait"><h3>${ic('signal')}Cellular is crowded here</h3><p>Join venue Wi-Fi automatically, here and in every area. Set up once, no password.</p><button class="btn" data-a="ask">Turn on automatic Wi-Fi</button></div>`;
   else if (wifi) net = `<div class="net ok"><h3>${ic('wifi')}On venue Wi-Fi</h3><p>${z.name}. You’ll stay connected as you move around.</p><button class="btn ghost" data-a="off">Turn off</button></div>`;
   else net = `<div class="net wait"><h3>${ic('signal')}On cellular for now</h3><p>${st === 'down' ? `Wi-Fi at ${z.name} is down.` : `Wi-Fi at ${z.name} is full.`} You’ll rejoin on your own when there’s room.</p><button class="btn ghost" data-a="off">Turn off</button></div>`;
   let h;
